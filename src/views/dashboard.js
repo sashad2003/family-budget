@@ -1,16 +1,16 @@
 /** Обзор: баланс месяца, доходы/расходы, разбивка по категориям, последние операции. */
 
-import { el, render } from '../core/dom.js?v=139';
-import { state } from '../core/store.js?v=139';
-import { formatAmount } from '../core/money.js?v=139';
-import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=139';
-import { set } from '../core/store.js?v=139';
-import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=139';
-import { openTxForm } from './txForm.js?v=139';
-import { openScanSheet } from './scan.js?v=139';
-import { section } from '../ui/section.js?v=139';
-import { t } from '../core/i18n.js?v=139';
-import { isRose, roseBalance } from './roseGlasses.js?v=139';
+import { el, render } from '../core/dom.js?v=140';
+import { state } from '../core/store.js?v=140';
+import { formatAmount } from '../core/money.js?v=140';
+import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=140';
+import { set } from '../core/store.js?v=140';
+import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=140';
+import { openTxForm } from './txForm.js?v=140';
+import { openScanSheet } from './scan.js?v=140';
+import { section } from '../ui/section.js?v=140';
+import { t } from '../core/i18n.js?v=140';
+import { isRose, roseBalance } from './roseGlasses.js?v=140';
 
 export function renderDashboard() {
   const list = monthTransactions(state);
@@ -79,19 +79,73 @@ function billsReminder() {
   ]);
 }
 
+/**
+ * Ширма над балансом.
+ *
+ * Пока месяц не прошёл, баланс почти всегда в минусе: счета платятся в начале,
+ * а зарплата приходит позже. Смотреть на этот минус каждый день незачем, но и
+ * прятать его насовсем нельзя — поэтому один переключатель, который помнит
+ * своё положение между заходами (localStorage, не настройки бюджета: это
+ * решение одного человека на одном устройстве, а не общее для семьи).
+ */
+const HIDE_KEY = 'balanceHidden';
+
+function balanceHidden() {
+  return localStorage.getItem(HIDE_KEY) === '1';
+}
+
+function setBalanceHidden(on) {
+  if (on) localStorage.setItem(HIDE_KEY, '1');
+  else localStorage.removeItem(HIDE_KEY);
+  set({}); // перерисовка обзора: ширма видна только здесь
+}
+
+/**
+ * Цвет баланса: минус красным, плюс зелёным, ровный ноль обычным.
+ *
+ * Плюс раньше был белым, как любая другая цифра, и хорошая новость ничем не
+ * отличалась от плохой.
+ */
+function balanceInk(balance) {
+  if (balance < 0) return 'var(--expense)';
+  if (balance > 0) return 'var(--income)';
+  return 'var(--fg-0)';
+}
+
 function balanceBlock(balance, income, expense) {
   if (isRose()) return roseBalance();
+
+  const hidden = balanceHidden();
 
   // Баланс и пара «доходы/расходы» — один блок: класс нужен стилям, чтобы
   // следующая карточка отбилась от него отступом.
   return el('div', { class: 'balance-block' }, [
     el('div', { class: 'card balance' }, [
-      el('div', { class: 'balance__label' }, t('dash.balance')),
-      el('div', {
-        class: 'balance__value num',
-        style: `color:${balance < 0 ? 'var(--expense)' : 'var(--fg-0)'}`,
-      }, formatAmount(balance, state.base, { sign: true })),
-      el('div', { class: 'balance__sub' }, `сводка в ${state.base} · курс зафиксирован на каждой операции`),
+      el('div', { class: 'balance__top' }, [
+        el('div', { class: 'balance__label' }, t('dash.balance')),
+        el('button', {
+          class: 'balance__eye',
+          type: 'button',
+          title: t(hidden ? 'dash.balanceShow' : 'dash.balanceHide'),
+          'aria-label': t(hidden ? 'dash.balanceShow' : 'dash.balanceHide'),
+          onclick: () => setBalanceHidden(!hidden),
+        }, hidden ? '🙈' : '👁'),
+      ]),
+      hidden
+        ? el('button', {
+            class: 'balance__value balance__value--hidden',
+            type: 'button',
+            title: t('dash.balanceShow'),
+            onclick: () => setBalanceHidden(false),
+          }, '••••')
+        : el('div', {
+            class: 'balance__value num',
+            style: `color:${balanceInk(balance)}`,
+          }, formatAmount(balance, state.base, { sign: true })),
+      el('div', { class: 'balance__sub' },
+        hidden
+          ? t('dash.balanceHiddenHint')
+          : `сводка в ${state.base} · курс зафиксирован на каждой операции`),
     ]),
 
     el('div', { class: 'stat-row' }, [

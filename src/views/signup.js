@@ -8,11 +8,11 @@
  * ни один сервис рассылок не станет отправлять письма этому адресу.
  */
 
-import { el, render, $ } from '../core/dom.js?v=139';
-import { registerUser } from '../services/account.js?v=139';
-import { logout } from '../services/auth.js?v=139';
-import { toastError } from '../ui/toast.js?v=139';
-import { t } from '../core/i18n.js?v=139';
+import { el, render, $ } from '../core/dom.js?v=140';
+import { registerUser } from '../services/account.js?v=140';
+import { logout } from '../services/auth.js?v=140';
+import { toastError } from '../ui/toast.js?v=140';
+import { t } from '../core/i18n.js?v=140';
 
 /**
  * Показывает анкету и ждёт, пока человек её заполнит.

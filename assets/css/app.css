@@ -774,7 +774,51 @@ button { cursor: pointer; border: none; background: none; }
   background: var(--balance-bg);
 }
 
+/*
+ * Подпись и кнопка-ширма в одной строке. Кнопку нельзя ставить справа
+ * абсолютом: в иврите право и лево меняются местами, а flex разворачивается
+ * сам вместе с направлением текста.
+ */
+.balance__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .balance__label { font-size: 14px; color: var(--fg-1); }
+
+.balance__eye {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -8px -6px -8px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-1);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+[dir="rtl"] .balance__eye { margin: -8px 0 -8px -6px; }
+
+.balance__eye:hover { opacity: 1; }
+
+/* Ширма: сама цифра — кнопка, чтобы открыть её можно было и прямо по месту. */
+.balance__value--hidden {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  letter-spacing: 0.12em;
+  text-align: start;
+  cursor: pointer;
+}
 .balance__value {
   margin-top: 6px;
   font-size: clamp(34px, 10vw, 46px);

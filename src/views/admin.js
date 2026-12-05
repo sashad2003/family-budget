@@ -5,27 +5,27 @@
  * Firestore — спрятанной кнопки мало, чужие профили закрывает база.
  */
 
-import { el, render } from '../core/dom.js?v=139';
-import { state } from '../core/store.js?v=139';
-import { formatAmount } from '../core/money.js?v=139';
-import { listUsers, wantsMail } from '../services/account.js?v=139';
+import { el, render } from '../core/dom.js?v=140';
+import { state } from '../core/store.js?v=140';
+import { formatAmount } from '../core/money.js?v=140';
+import { listUsers, wantsMail } from '../services/account.js?v=140';
 import {
   loadPriceRows, summarizePrices, summarizeUsers,
   ownPriceRows, summarizeOwnSources, summarizeUsage,
-} from '../services/adminStats.js?v=139';
-import { loadUsage } from '../services/usage.js?v=139';
-import { loadSpend, summarizeSpend, LOW_BALANCE_USD } from '../services/spend.js?v=139';
+} from '../services/adminStats.js?v=140';
+import { loadUsage } from '../services/usage.js?v=140';
+import { loadSpend, summarizeSpend, LOW_BALANCE_USD } from '../services/spend.js?v=140';
 import {
   saveDraft, loadDraft, listTemplates, saveTemplate, deleteTemplate,
-} from '../services/mailTemplates.js?v=139';
+} from '../services/mailTemplates.js?v=140';
 import {
   buildLetter, sendBatch, translateLetter, letterTexts, applyLetterTexts,
   localeOf, mailError, MAIL_BATCH,
-} from '../services/mail.js?v=139';
-import { toastError, toastOk } from '../ui/toast.js?v=139';
-import { section } from '../ui/section.js?v=139';
-import { richText } from '../ui/richText.js?v=139';
-import { t, plural, intlLocale, LOCALES } from '../core/i18n.js?v=139';
+} from '../services/mail.js?v=140';
+import { toastError, toastOk } from '../ui/toast.js?v=140';
+import { section } from '../ui/section.js?v=140';
+import { richText } from '../ui/richText.js?v=140';
+import { t, plural, intlLocale, LOCALES } from '../core/i18n.js?v=140';
 
 const cache = { users: null, query: '', prices: null, usage: null, spend: null, tab: 'mine' };
 

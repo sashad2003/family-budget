@@ -5,12 +5,12 @@
  * на телефоне, — но список один и тот же, поэтому и код один.
  */
 
-import { el } from '../core/dom.js?v=139';
-import { state } from '../core/store.js?v=139';
-import { switchFamily } from '../services/account.js?v=139';
-import { openSheet, closeSheet } from '../ui/sheet.js?v=139';
-import { toastError } from '../ui/toast.js?v=139';
-import { t, getLocale } from '../core/i18n.js?v=139';
+import { el } from '../core/dom.js?v=140';
+import { state } from '../core/store.js?v=140';
+import { switchFamily } from '../services/account.js?v=140';
+import { openSheet, closeSheet } from '../ui/sheet.js?v=140';
+import { toastError } from '../ui/toast.js?v=140';
+import { t, getLocale } from '../core/i18n.js?v=140';
 
 export function budgetName(family) {
   return family?.name || family?.title || t('budget.one');

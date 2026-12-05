@@ -31,9 +31,9 @@ import {
   writeBatch,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-import { db } from '../core/firebase.js?v=139';
-import { getFamilyId } from '../core/session.js?v=139';
-import { tokenize, merchantKey, searchToken, normalizeText } from '../core/priceKey.js?v=139';
+import { db } from '../core/firebase.js?v=140';
+import { getFamilyId } from '../core/session.js?v=140';
+import { tokenize, merchantKey, searchToken, normalizeText } from '../core/priceKey.js?v=140';
 
 const pricesCollection = () => collection(db, 'prices');
 
