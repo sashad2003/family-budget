@@ -10,8 +10,8 @@
  * Считает именно сервер: он один видит каждый вызов, а браузер — только свои.
  */
 
-import { PROXY_URL } from '../config.js?v=141';
-import { idToken } from './auth.js?v=141';
+import { PROXY_URL } from '../config.js?v=142';
+import { idToken } from './auth.js?v=142';
 
 /**
  * Расход и остаток. Если передать balanceUsd — сервер сначала запомнит эту

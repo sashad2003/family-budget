@@ -3,13 +3,13 @@
  * Отмечаешь нужное, суммы подставляются из прошлых покупок и правятся в форме.
  */
 
-import { el, render } from '../core/dom.js?v=141';
-import { state } from '../core/store.js?v=141';
-import { quickItemSuggestions } from '../core/selectors.js?v=141';
-import { defaultQuickItems } from '../data/quickItems.js?v=141';
-import { openSheet, closeSheet } from '../ui/sheet.js?v=141';
-import { formatAmount } from '../core/money.js?v=141';
-import { t } from '../core/i18n.js?v=141';
+import { el, render } from '../core/dom.js?v=142';
+import { state } from '../core/store.js?v=142';
+import { quickItemSuggestions } from '../core/selectors.js?v=142';
+import { defaultQuickItems } from '../data/quickItems.js?v=142';
+import { openSheet, closeSheet } from '../ui/sheet.js?v=142';
+import { formatAmount } from '../core/money.js?v=142';
+import { t } from '../core/i18n.js?v=142';
 
 /**
  * openQuickPick(currency, { onDone, onCancel })

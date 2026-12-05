@@ -1,16 +1,16 @@
 /** Обзор: баланс месяца, доходы/расходы, разбивка по категориям, последние операции. */
 
-import { el, render } from '../core/dom.js?v=141';
-import { state } from '../core/store.js?v=141';
-import { formatAmount } from '../core/money.js?v=141';
-import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=141';
-import { set } from '../core/store.js?v=141';
-import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=141';
-import { openTxForm } from './txForm.js?v=141';
-import { openScanSheet } from './scan.js?v=141';
-import { section } from '../ui/section.js?v=141';
-import { t } from '../core/i18n.js?v=141';
-import { isRose, roseBalance } from './roseGlasses.js?v=141';
+import { el, render } from '../core/dom.js?v=142';
+import { state } from '../core/store.js?v=142';
+import { formatAmount } from '../core/money.js?v=142';
+import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=142';
+import { set } from '../core/store.js?v=142';
+import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=142';
+import { openTxForm } from './txForm.js?v=142';
+import { openScanSheet } from './scan.js?v=142';
+import { section } from '../ui/section.js?v=142';
+import { t } from '../core/i18n.js?v=142';
+import { isRose, roseBalance } from './roseGlasses.js?v=142';
 
 export function renderDashboard() {
   const list = monthTransactions(state);
@@ -93,6 +93,26 @@ function billsReminder() {
  * там что-то было. Остаётся одна строка с кнопкой возврата: без неё человек
  * не нашёл бы, как вернуть сводку.
  */
+/*
+ * Глаз и зачёркнутый глаз — рисованные линиями, а не emoji. Emoji у каждой
+ * системы свой: на айфоне это цветная картинка, на части Android — почти
+ * неразличимая мелочь, а размер им не задать. Цвет берётся currentColor,
+ * поэтому иконка следует за темой сама.
+ */
+const EYE_OPEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M1.8 12s3.9-7 10.2-7 10.2 7 10.2 7-3.9 7-10.2 7S1.8 12 1.8 12z"/>
+  <circle cx="12" cy="12" r="3.2"/>
+</svg>`;
+
+const EYE_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10.6 5.1A8.9 8.9 0 0 1 12 5c6.3 0 10.2 7 10.2 7a18 18 0 0 1-2.4 3.2"/>
+  <path d="M6.2 6.7A17.8 17.8 0 0 0 1.8 12s3.9 7 10.2 7a9.8 9.8 0 0 0 4-.8"/>
+  <path d="M9.8 9.9a3.2 3.2 0 0 0 4.4 4.4"/>
+  <path d="M3.2 3.2l17.6 17.6"/>
+</svg>`;
+
 const HIDE_KEY = 'balanceHidden';
 
 function balanceHidden() {
@@ -129,8 +149,8 @@ function balanceBlock(balance, income, expense) {
       'aria-expanded': 'false',
       onclick: () => setBalanceHidden(false),
     }, [
-      el('span', { class: 'balance-fold__label' }, t('dash.balance')),
-      el('span', { class: 'balance-fold__arrow' }, '▾'),
+      el('span', { class: 'balance-fold__eye', html: EYE_OFF }),
+      el('span', { class: 'balance-fold__label' }, t('dash.balanceShow')),
     ]);
   }
 
@@ -147,7 +167,7 @@ function balanceBlock(balance, income, expense) {
           'aria-label': t('dash.balanceHide'),
           'aria-expanded': 'true',
           onclick: () => setBalanceHidden(true),
-        }, '▴'),
+        }, el('span', { class: 'balance__eye-ico', html: EYE_OPEN })),
       ]),
       el('div', {
         class: 'balance__value num',

@@ -10,9 +10,9 @@
  * одному письму на адрес, чтобы получатели не видели чужих почт.
  */
 
-import { PROXY_URL, SUPPORT_WHATSAPP } from '../config.js?v=141';
-import { idToken } from './auth.js?v=141';
-import { t, tIn, LOCALES } from '../core/i18n.js?v=141';
+import { PROXY_URL, SUPPORT_WHATSAPP } from '../config.js?v=142';
+import { idToken } from './auth.js?v=142';
+import { t, tIn, LOCALES } from '../core/i18n.js?v=142';
 
 /** Столько же, сколько прокси принимает за раз. */
 export const MAIL_BATCH = 50;

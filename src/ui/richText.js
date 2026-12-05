@@ -16,8 +16,8 @@
  * пор; работает он везде, где работает приложение.
  */
 
-import { el } from '../core/dom.js?v=141';
-import { t } from '../core/i18n.js?v=141';
+import { el } from '../core/dom.js?v=142';
+import { t } from '../core/i18n.js?v=142';
 
 /** Стили писем: те же, что в готовых письмах, чтобы вид совпадал с отправкой. */
 const STYLE = {

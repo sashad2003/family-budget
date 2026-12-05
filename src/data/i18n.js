@@ -1208,6 +1208,7 @@ export const DICT = {
   'dash.tapToPay': { ru: 'Нажмите, чтобы записать оплату', en: 'Tap to record a payment', he: 'הקישו כדי לרשום תשלום' },
   'dash.balance': { ru: 'Баланс за месяц', en: 'Balance this month', he: 'מאזן החודש' },
   'dash.balanceHide': { ru: 'Свернуть баланс', en: 'Collapse the balance', he: 'כיווץ המאזן' },
+  'dash.balanceShow': { ru: 'Показать баланс', en: 'Show the balance', he: 'הצגת המאזן' },
 
   // ---------------------------------------------------------------- розовые очки
   'rose.on': { ru: 'Надеть розовые очки', en: 'Put on rose-tinted glasses', he: 'להרכיב משקפיים ורודים' },

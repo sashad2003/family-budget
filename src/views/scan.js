@@ -4,17 +4,17 @@
  * открывается в редактируемой форме.
  */
 
-import { el, render } from '../core/dom.js?v=141';
-import { openSheet, closeSheet } from '../ui/sheet.js?v=141';
-import { toastError } from '../ui/toast.js?v=141';
-import { state } from '../core/store.js?v=141';
-import { findDuplicates } from '../core/selectors.js?v=141';
-import { guessCategory } from '../data/categories.js?v=141';
-import { openDupCompare } from './dupCompare.js?v=141';
-import { scanReceiptImages, scanReceiptUrl, scanSmsText, MAX_RECEIPT_IMAGES } from '../services/receipts.js?v=141';
-import { t } from '../core/i18n.js?v=141';
-import { qrSupported, openQrScanner } from '../ui/qrScanner.js?v=141';
-import { scanBlocked } from '../services/scanGate.js?v=141';
+import { el, render } from '../core/dom.js?v=142';
+import { openSheet, closeSheet } from '../ui/sheet.js?v=142';
+import { toastError } from '../ui/toast.js?v=142';
+import { state } from '../core/store.js?v=142';
+import { findDuplicates } from '../core/selectors.js?v=142';
+import { guessCategory } from '../data/categories.js?v=142';
+import { openDupCompare } from './dupCompare.js?v=142';
+import { scanReceiptImages, scanReceiptUrl, scanSmsText, MAX_RECEIPT_IMAGES } from '../services/receipts.js?v=142';
+import { t } from '../core/i18n.js?v=142';
+import { qrSupported, openQrScanner } from '../ui/qrScanner.js?v=142';
+import { scanBlocked } from '../services/scanGate.js?v=142';
 
 /** Шторка «распознаём…» — на время запроса заменяет собой форму. */
 function showBusy(text) {
