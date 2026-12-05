@@ -11,15 +11,15 @@
  * или вернуться назад.
  */
 
-import { el } from '../core/dom.js?v=140';
-import { state } from '../core/store.js?v=140';
-import { formatAmount } from '../core/money.js?v=140';
-import { dayLabel, monthLabel, monthOf } from '../core/dates.js?v=140';
-import { duplicateMatch, sameMoment } from '../core/selectors.js?v=140';
-import { openSheet, closeSheet } from '../ui/sheet.js?v=140';
-import { toastOk, toastError } from '../ui/toast.js?v=140';
-import { updateTransaction } from '../services/transactions.js?v=140';
-import { t } from '../core/i18n.js?v=140';
+import { el } from '../core/dom.js?v=141';
+import { state } from '../core/store.js?v=141';
+import { formatAmount } from '../core/money.js?v=141';
+import { dayLabel, monthLabel, monthOf } from '../core/dates.js?v=141';
+import { duplicateMatch, sameMoment } from '../core/selectors.js?v=141';
+import { openSheet, closeSheet } from '../ui/sheet.js?v=141';
+import { toastOk, toastError } from '../ui/toast.js?v=141';
+import { updateTransaction } from '../services/transactions.js?v=141';
+import { t } from '../core/i18n.js?v=141';
 
 const DASH = '—';
 
@@ -249,7 +249,7 @@ function compareRows(tx, candidate, match) {
  * кнопка возврата к тому, что человек вводил.
  */
 async function openTwin(tx, backToNew) {
-  const { openTxForm } = await import('./txForm.js?v=140');
+  const { openTxForm } = await import('./txForm.js?v=141');
   closeSheet();
   openTxForm({ tx, backTo: backToNew });
 }

@@ -1207,13 +1207,7 @@ export const DICT = {
   'dash.scan': { ru: '📷  Отсканировать чек', en: '📷  Scan a receipt', he: '📷  סריקת קבלה' },
   'dash.tapToPay': { ru: 'Нажмите, чтобы записать оплату', en: 'Tap to record a payment', he: 'הקישו כדי לרשום תשלום' },
   'dash.balance': { ru: 'Баланс за месяц', en: 'Balance this month', he: 'מאזן החודש' },
-  'dash.balanceHide': { ru: 'Скрыть баланс', en: 'Hide the balance', he: 'הסתרת המאזן' },
-  'dash.balanceShow': { ru: 'Показать баланс', en: 'Show the balance', he: 'הצגת המאזן' },
-  'dash.balanceHiddenHint': {
-    ru: 'Баланс скрыт — нажмите, чтобы показать',
-    en: 'The balance is hidden — tap to show it',
-    he: 'המאזן מוסתר — הקישו כדי להציג',
-  },
+  'dash.balanceHide': { ru: 'Свернуть баланс', en: 'Collapse the balance', he: 'כיווץ המאזן' },
 
   // ---------------------------------------------------------------- розовые очки
   'rose.on': { ru: 'Надеть розовые очки', en: 'Put on rose-tinted glasses', he: 'להרכיב משקפיים ורודים' },

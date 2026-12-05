@@ -11,10 +11,10 @@
 
 import { doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-import { db } from '../core/firebase.js?v=140';
-import { FALLBACK_RATES, PROXY_URL } from '../config.js?v=140';
-import { getFamilyId } from '../core/session.js?v=140';
-import { idToken } from './auth.js?v=140';
+import { db } from '../core/firebase.js?v=141';
+import { FALLBACK_RATES, PROXY_URL } from '../config.js?v=141';
+import { getFamilyId } from '../core/session.js?v=141';
+import { idToken } from './auth.js?v=141';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const ratesRef = () => doc(db, 'families', getFamilyId(), 'meta', 'rates');

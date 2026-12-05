@@ -12,10 +12,10 @@
  * на минуту, а не настройка, о которой потом забудут и испугаются баланса.
  */
 
-import { $, el } from '../core/dom.js?v=140';
-import { state, set } from '../core/store.js?v=140';
-import { formatAmount } from '../core/money.js?v=140';
-import { t } from '../core/i18n.js?v=140';
+import { $, el } from '../core/dom.js?v=141';
+import { state, set } from '../core/store.js?v=141';
+import { formatAmount } from '../core/money.js?v=141';
+import { t } from '../core/i18n.js?v=141';
 
 /** Мечта считается в евро независимо от валюты сводок: миллиард так миллиард. */
 const DREAM = 1_000_000_000;

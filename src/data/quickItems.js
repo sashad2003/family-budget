@@ -7,7 +7,7 @@
  * продуктов у разных народов разный, и дословный перевод здесь ни к чему.
  */
 
-import { getLocale } from '../core/i18n.js?v=140';
+import { getLocale } from '../core/i18n.js?v=141';
 
 const BY_LOCALE = {
   ru: [

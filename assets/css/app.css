@@ -807,18 +807,34 @@ button { cursor: pointer; border: none; background: none; }
 
 .balance__eye:hover { opacity: 1; }
 
-/* Ширма: сама цифра — кнопка, чтобы открыть её можно было и прямо по месту. */
-.balance__value--hidden {
-  display: block;
+/*
+ * Свёрнутый баланс — одна строка на всю ширину, высотой чуть больше подписи.
+ * Карточки здесь нет сознательно: с фоном и отступами она заняла бы почти
+ * столько же места, сколько сам баланс, и сворачивать стало бы незачем.
+ */
+.balance-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
-  padding: 0;
+  padding: 10px 4px;
   border: 0;
   background: transparent;
-  color: var(--fg-2);
-  letter-spacing: 0.12em;
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 14px;
   text-align: start;
   cursor: pointer;
 }
+
+.balance-fold__arrow { font-size: 12px; color: var(--fg-2); }
+.balance-fold:hover { color: var(--fg-0); }
+
+/* Следующая карточка отбивается от свёрнутой строки сама: её padding снизу
+   меньше обычного отступа между карточками. */
+.balance-fold + .card,
+.balance-fold + .empty { margin-top: 8px; }
 .balance__value {
   margin-top: 6px;
   font-size: clamp(34px, 10vw, 46px);

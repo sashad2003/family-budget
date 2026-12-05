@@ -1,16 +1,16 @@
 /** Обзор: баланс месяца, доходы/расходы, разбивка по категориям, последние операции. */
 
-import { el, render } from '../core/dom.js?v=140';
-import { state } from '../core/store.js?v=140';
-import { formatAmount } from '../core/money.js?v=140';
-import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=140';
-import { set } from '../core/store.js?v=140';
-import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=140';
-import { openTxForm } from './txForm.js?v=140';
-import { openScanSheet } from './scan.js?v=140';
-import { section } from '../ui/section.js?v=140';
-import { t } from '../core/i18n.js?v=140';
-import { isRose, roseBalance } from './roseGlasses.js?v=140';
+import { el, render } from '../core/dom.js?v=141';
+import { state } from '../core/store.js?v=141';
+import { formatAmount } from '../core/money.js?v=141';
+import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=141';
+import { set } from '../core/store.js?v=141';
+import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=141';
+import { openTxForm } from './txForm.js?v=141';
+import { openScanSheet } from './scan.js?v=141';
+import { section } from '../ui/section.js?v=141';
+import { t } from '../core/i18n.js?v=141';
+import { isRose, roseBalance } from './roseGlasses.js?v=141';
 
 export function renderDashboard() {
   const list = monthTransactions(state);
@@ -87,6 +87,11 @@ function billsReminder() {
  * прятать его насовсем нельзя — поэтому один переключатель, который помнит
  * своё положение между заходами (localStorage, не настройки бюджета: это
  * решение одного человека на одном устройстве, а не общее для семьи).
+ *
+ * Закрытая ширма убирает блок целиком — и баланс, и доходы с расходами, —
+ * а не замазывает цифру: место сверху экрана дороже, чем намёк на то, что
+ * там что-то было. Остаётся одна строка с кнопкой возврата: без неё человек
+ * не нашёл бы, как вернуть сводку.
  */
 const HIDE_KEY = 'balanceHidden';
 
@@ -115,7 +120,19 @@ function balanceInk(balance) {
 function balanceBlock(balance, income, expense) {
   if (isRose()) return roseBalance();
 
-  const hidden = balanceHidden();
+  // Свёрнуто — вместо блока одна строка-заголовок со шевроном. Класс
+  // balance-block не ставим: его отступ до следующей карточки здесь не нужен.
+  if (balanceHidden()) {
+    return el('button', {
+      class: 'balance-fold',
+      type: 'button',
+      'aria-expanded': 'false',
+      onclick: () => setBalanceHidden(false),
+    }, [
+      el('span', { class: 'balance-fold__label' }, t('dash.balance')),
+      el('span', { class: 'balance-fold__arrow' }, '▾'),
+    ]);
+  }
 
   // Баланс и пара «доходы/расходы» — один блок: класс нужен стилям, чтобы
   // следующая карточка отбилась от него отступом.
@@ -126,26 +143,18 @@ function balanceBlock(balance, income, expense) {
         el('button', {
           class: 'balance__eye',
           type: 'button',
-          title: t(hidden ? 'dash.balanceShow' : 'dash.balanceHide'),
-          'aria-label': t(hidden ? 'dash.balanceShow' : 'dash.balanceHide'),
-          onclick: () => setBalanceHidden(!hidden),
-        }, hidden ? '🙈' : '👁'),
+          title: t('dash.balanceHide'),
+          'aria-label': t('dash.balanceHide'),
+          'aria-expanded': 'true',
+          onclick: () => setBalanceHidden(true),
+        }, '▴'),
       ]),
-      hidden
-        ? el('button', {
-            class: 'balance__value balance__value--hidden',
-            type: 'button',
-            title: t('dash.balanceShow'),
-            onclick: () => setBalanceHidden(false),
-          }, '••••')
-        : el('div', {
-            class: 'balance__value num',
-            style: `color:${balanceInk(balance)}`,
-          }, formatAmount(balance, state.base, { sign: true })),
+      el('div', {
+        class: 'balance__value num',
+        style: `color:${balanceInk(balance)}`,
+      }, formatAmount(balance, state.base, { sign: true })),
       el('div', { class: 'balance__sub' },
-        hidden
-          ? t('dash.balanceHiddenHint')
-          : `сводка в ${state.base} · курс зафиксирован на каждой операции`),
+        `сводка в ${state.base} · курс зафиксирован на каждой операции`),
     ]),
 
     el('div', { class: 'stat-row' }, [
