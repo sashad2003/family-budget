@@ -5,17 +5,17 @@
  * Данные берутся из общей базы: свои чеки и чеки других пользователей.
  */
 
-import { el, render } from '../core/dom.js?v=143';
-import { state } from '../core/store.js?v=143';
-import { formatAmount, convert } from '../core/money.js?v=143';
-import { dayLabel } from '../core/dates.js?v=143';
-import { searchPrices, groupByShop } from '../services/prices.js?v=143';
-import { quickItemSuggestions } from '../core/selectors.js?v=143';
-import { toastError } from '../ui/toast.js?v=143';
-import { tileStyle } from './list.js?v=143';
-import { openTxForm } from './txForm.js?v=143';
-import { section } from '../ui/section.js?v=143';
-import { t, getLocale } from '../core/i18n.js?v=143';
+import { el, render } from '../core/dom.js?v=144';
+import { state } from '../core/store.js?v=144';
+import { formatAmount, convert } from '../core/money.js?v=144';
+import { dayLabel } from '../core/dates.js?v=144';
+import { searchPrices, groupByShop } from '../services/prices.js?v=144';
+import { quickItemSuggestions } from '../core/selectors.js?v=144';
+import { toastError } from '../ui/toast.js?v=144';
+import { tileStyle } from './list.js?v=144';
+import { openTxForm } from './txForm.js?v=144';
+import { section } from '../ui/section.js?v=144';
+import { t, getLocale } from '../core/i18n.js?v=144';
 
 /** Запрос живёт вне state: он локален для экрана. */
 const search = { query: '', rows: null, busy: false };

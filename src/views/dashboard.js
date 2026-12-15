@@ -1,16 +1,16 @@
 /** Обзор: баланс месяца, доходы/расходы, разбивка по категориям, последние операции. */
 
-import { el, render } from '../core/dom.js?v=143';
-import { state } from '../core/store.js?v=143';
-import { formatAmount } from '../core/money.js?v=143';
-import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=143';
-import { set } from '../core/store.js?v=143';
-import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=143';
-import { openTxForm } from './txForm.js?v=143';
-import { openScanSheet } from './scan.js?v=143';
-import { section } from '../ui/section.js?v=143';
-import { t } from '../core/i18n.js?v=143';
-import { isRose, roseBalance } from './roseGlasses.js?v=143';
+import { el, render } from '../core/dom.js?v=144';
+import { state } from '../core/store.js?v=144';
+import { formatAmount } from '../core/money.js?v=144';
+import { monthTransactions, totals, byCategory, unpaidBills } from '../core/selectors.js?v=144';
+import { set } from '../core/store.js?v=144';
+import { txRow, tileStyle, tileColor, openCategoryList } from './list.js?v=144';
+import { openTxForm } from './txForm.js?v=144';
+import { openScanSheet } from './scan.js?v=144';
+import { section } from '../ui/section.js?v=144';
+import { t } from '../core/i18n.js?v=144';
+import { isRose, roseBalance } from './roseGlasses.js?v=144';
 
 export function renderDashboard() {
   const list = monthTransactions(state);

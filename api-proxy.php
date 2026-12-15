@@ -886,6 +886,19 @@ function fetchReceiptContent(string $url): array
      * примерно за двадцатую часть прежнего запроса.
      */
     $known = $parsed ? parseFiscalHeader($html) : [];
+
+    // ВРЕМЕННО: разбор шапки молча не срабатывает на боевом сервере, а
+    // повторить его локально нечем — PHP на машине разработчика нет.
+    // Смотрим на журнал глазами сервера и сразу убираем этот кусок.
+    $got = journalLines($html);
+    error_log('receipt probe: journal=' . ($got ? count($got['lines']) : -1)
+        . ' known=' . ($known ? 1 : 0));
+    $GLOBALS['probe'] = [
+        'journal_lines' => $got ? count($got['lines']) : -1,
+        'known'         => $known ? 1 : 0,
+        'tail'          => $got ? array_slice(array_values(array_filter($got['lines'])), -8) : [],
+    ];
+
     if ($known) {
         $prompt = "Шапка фискального чека (Сербия):\n" . implode("\n", $known['head'])
             . "\n\nНазови магазин, его адрес и категорию расхода. Остальные поля оставь "
@@ -1294,7 +1307,8 @@ TXT;
                         'total' => $it['total'],
                     ], $knownItems);
                 }
-                return ['ok' => true, 'receipt' => $parsed, 'usage' => $usage];
+                return ['ok' => true, 'receipt' => $parsed, 'usage' => $usage,
+                    'probe' => $GLOBALS['probe'] ?? null];
             }
         }
     }

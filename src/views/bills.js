@@ -3,22 +3,22 @@
  * оплаченные отмечены галочкой, забытые горят красным.
  */
 
-import { el, render } from '../core/dom.js?v=143';
-import { state, set, currencyChoices } from '../core/store.js?v=143';
-import { formatAmount, parseAmount, currencyInfo, convert } from '../core/money.js?v=143';
-import { monthLabel, monthKey, today, shiftMonth } from '../core/dates.js?v=143';
-import { billsForMonth } from '../core/selectors.js?v=143';
-import { createBill, updateBill, deleteBill } from '../services/bills.js?v=143';
-import { autoStartMark } from '../services/autoBills.js?v=143';
+import { el, render } from '../core/dom.js?v=144';
+import { state, set, currencyChoices } from '../core/store.js?v=144';
+import { formatAmount, parseAmount, currencyInfo, convert } from '../core/money.js?v=144';
+import { monthLabel, monthKey, today, shiftMonth } from '../core/dates.js?v=144';
+import { billsForMonth } from '../core/selectors.js?v=144';
+import { createBill, updateBill, deleteBill } from '../services/bills.js?v=144';
+import { autoStartMark } from '../services/autoBills.js?v=144';
 import {
   createTransaction, deleteTransaction, linkTransactionToBill, unlinkTransactionFromBill,
-} from '../services/transactions.js?v=143';
-import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=143';
-import { toastOk, toastError } from '../ui/toast.js?v=143';
-import { openTxForm } from './txForm.js?v=143';
-import { tileStyle } from './list.js?v=143';
-import { section } from '../ui/section.js?v=143';
-import { t } from '../core/i18n.js?v=143';
+} from '../services/transactions.js?v=144';
+import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=144';
+import { toastOk, toastError } from '../ui/toast.js?v=144';
+import { openTxForm } from './txForm.js?v=144';
+import { tileStyle } from './list.js?v=144';
+import { section } from '../ui/section.js?v=144';
+import { t } from '../core/i18n.js?v=144';
 
 export function renderBills() {
   const rows = billsForMonth(state);
