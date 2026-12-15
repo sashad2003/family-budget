@@ -1,14 +1,14 @@
 /** Список операций с фильтрами по типу, категории и тексту. */
 
-import { el, render } from '../core/dom.js?v=145';
-import { state } from '../core/store.js?v=145';
-import { formatAmount, txAmountIn } from '../core/money.js?v=145';
-import { dayLabel } from '../core/dates.js?v=145';
-import { monthTransactions, groupByDate, totals } from '../core/selectors.js?v=145';
-import { openTxForm } from './txForm.js?v=145';
-import { section } from '../ui/section.js?v=145';
-import { t, getLocale } from '../core/i18n.js?v=145';
-import { activeTheme } from '../core/theme.js?v=145';
+import { el, render } from '../core/dom.js?v=146';
+import { state } from '../core/store.js?v=146';
+import { formatAmount, txAmountIn } from '../core/money.js?v=146';
+import { dayLabel } from '../core/dates.js?v=146';
+import { monthTransactions, groupByDate, totals } from '../core/selectors.js?v=146';
+import { openTxForm } from './txForm.js?v=146';
+import { section } from '../ui/section.js?v=146';
+import { t, getLocale } from '../core/i18n.js?v=146';
+import { activeTheme } from '../core/theme.js?v=146';
 
 /** Фильтры живут вне state: они локальны для экрана и не влияют на другие. */
 const filters = { type: 'all', categoryId: null, query: '' };

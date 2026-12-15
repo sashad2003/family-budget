@@ -2,47 +2,47 @@
  * Точка входа: авторизация → загрузка семьи → подписки на данные → роутинг.
  */
 
-import { $, el, render } from './core/dom.js?v=145';
+import { $, el, render } from './core/dom.js?v=146';
 import {
   t, localeInfo, isRTL, applyDocumentLocale, translateDocument,
-} from './core/i18n.js?v=145';
-import { state, set, subscribe } from './core/store.js?v=145';
-import { applyTheme } from './core/theme.js?v=145';
-import { SUPPORT_WHATSAPP } from './config.js?v=145';
-import { openBaseCurrencyPicker } from './views/currencyPicker.js?v=145';
-import { monthKey, monthLabel, shiftMonth } from './core/dates.js?v=145';
-import { unpaidBills } from './core/selectors.js?v=145';
+} from './core/i18n.js?v=146';
+import { state, set, subscribe } from './core/store.js?v=146';
+import { applyTheme } from './core/theme.js?v=146';
+import { SUPPORT_WHATSAPP } from './config.js?v=146';
+import { openBaseCurrencyPicker } from './views/currencyPicker.js?v=146';
+import { monthKey, monthLabel, shiftMonth } from './core/dates.js?v=146';
+import { unpaidBills } from './core/selectors.js?v=146';
 
-import { watchAuth, signIn } from './services/auth.js?v=145';
+import { watchAuth, signIn } from './services/auth.js?v=146';
 import {
   loadAccount, isAdmin, joinByCode, listFamilies, watchFamily, setMarketing,
-} from './services/account.js?v=145';
-import { setFamilyId } from './core/session.js?v=145';
-import { askProfile } from './views/signup.js?v=145';
+} from './services/account.js?v=146';
+import { setFamilyId } from './core/session.js?v=146';
+import { askProfile } from './views/signup.js?v=146';
 import {
   watchTransactions,
   watchCategories,
   seedCategoriesIfEmpty,
   syncNewCategories,
   retireTealColor,
-} from './services/transactions.js?v=145';
-import { watchBills } from './services/bills.js?v=145';
-import { runAutoBills } from './services/autoBills.js?v=145';
-import { loadRates } from './services/rates.js?v=145';
+} from './services/transactions.js?v=146';
+import { watchBills } from './services/bills.js?v=146';
+import { runAutoBills } from './services/autoBills.js?v=146';
+import { loadRates } from './services/rates.js?v=146';
 
-import { renderDashboard } from './views/dashboard.js?v=145';
-import { renderList } from './views/list.js?v=145';
-import { renderBills } from './views/bills.js?v=145';
-import { renderPrices } from './views/prices.js?v=145';
-import { renderAdmin } from './views/admin.js?v=145';
-import { openBudgetMenu, budgetName } from './views/budgetMenu.js?v=145';
-import { renderCharts, destroyCharts } from './views/charts.js?v=145';
-import { renderSettings } from './views/settings.js?v=145';
-import { openTxForm } from './views/txForm.js?v=145';
-import { openMoreMenu, MORE_ROUTES } from './views/moreMenu.js?v=145';
-import { initRoseButton, drawRoseButton, resetRose } from './views/roseGlasses.js?v=145';
-import { openSheet, closeSheet } from './ui/sheet.js?v=145';
-import { toastError, toastOk } from './ui/toast.js?v=145';
+import { renderDashboard } from './views/dashboard.js?v=146';
+import { renderList } from './views/list.js?v=146';
+import { renderBills } from './views/bills.js?v=146';
+import { renderPrices } from './views/prices.js?v=146';
+import { renderAdmin } from './views/admin.js?v=146';
+import { openBudgetMenu, budgetName } from './views/budgetMenu.js?v=146';
+import { renderCharts, destroyCharts } from './views/charts.js?v=146';
+import { renderSettings } from './views/settings.js?v=146';
+import { openTxForm } from './views/txForm.js?v=146';
+import { openMoreMenu, MORE_ROUTES } from './views/moreMenu.js?v=146';
+import { initRoseButton, drawRoseButton, resetRose } from './views/roseGlasses.js?v=146';
+import { openSheet, closeSheet } from './ui/sheet.js?v=146';
+import { toastError, toastOk } from './ui/toast.js?v=146';
 
 // Язык ставим до первой отрисовки: иначе видно, как надписи меняются на ходу.
 applyDocumentLocale();
@@ -282,7 +282,7 @@ function shareOldPrices(transactions) {
   if (backfillStarted || !state.user || !transactions.length) return;
   backfillStarted = true;
 
-  import('./services/prices.js?v=145')
+  import('./services/prices.js?v=146')
     .then(({ backfillPrices }) => backfillPrices(transactions, state.user.uid))
     .catch((error) => console.error('Не удалось перенести историю цен', error));
 }

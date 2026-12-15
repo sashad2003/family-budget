@@ -1,6 +1,6 @@
 /** Короткие уведомления внизу экрана. */
 
-import { el } from '../core/dom.js?v=145';
+import { el } from '../core/dom.js?v=146';
 
 const root = () => document.getElementById('toast-root');
 

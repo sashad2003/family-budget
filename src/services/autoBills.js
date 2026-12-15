@@ -21,9 +21,9 @@
  * потом удалили руками.
  */
 
-import { monthOf, shiftMonth } from '../core/dates.js?v=145';
-import { createAutoBillPayment } from './transactions.js?v=145';
-import { markAutoPaid } from './bills.js?v=145';
+import { monthOf, shiftMonth } from '../core/dates.js?v=146';
+import { createAutoBillPayment } from './transactions.js?v=146';
+import { markAutoPaid } from './bills.js?v=146';
 
 /**
  * Насколько глубоко догоняем пропущенное.
