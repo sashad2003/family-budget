@@ -1,7 +1,7 @@
 /** Нижняя шторка — единственный тип модального окна в приложении. */
 
-import { el } from '../core/dom.js?v=144';
-import { t } from '../core/i18n.js?v=144';
+import { el } from '../core/dom.js?v=145';
+import { t } from '../core/i18n.js?v=145';
 
 let current = null;
 

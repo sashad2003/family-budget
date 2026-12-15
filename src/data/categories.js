@@ -7,7 +7,7 @@
  * каждый раз значило бы затирать его собственное название.
  */
 
-import { t } from '../core/i18n.js?v=144';
+import { t } from '../core/i18n.js?v=145';
 
 const CATEGORIES = [
   // Расходы

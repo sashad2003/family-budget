@@ -9,7 +9,7 @@
  * поэтому не «плывут», когда курс меняется.
  */
 
-import { CURRENCIES, CURRENCY_CODES, FALLBACK_RATES } from '../config.js?v=144';
+import { CURRENCIES, CURRENCY_CODES, FALLBACK_RATES } from '../config.js?v=145';
 
 const byCode = Object.fromEntries(CURRENCIES.map((c) => [c.code, c]));
 

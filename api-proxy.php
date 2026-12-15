@@ -887,22 +887,8 @@ function fetchReceiptContent(string $url): array
      */
     $known = $parsed ? parseFiscalHeader($html) : [];
 
-    // ВРЕМЕННО: разбор шапки молча не срабатывает на боевом сервере, а
-    // повторить его локально нечем — PHP на машине разработчика нет.
-    // Смотрим на журнал глазами сервера и сразу убираем этот кусок.
-    $got = journalLines($html);
-    error_log('receipt probe: journal=' . ($got ? count($got['lines']) : -1)
-        . ' known=' . ($known ? 1 : 0));
-    $GLOBALS['probe'] = [
-        'journal_lines' => $got ? count($got['lines']) : -1,
-        'known'         => $known ? 1 : 0,
-        'tail'          => $got ? array_slice(array_values(array_filter($got['lines'])), -8) : [],
-    ];
-
     if ($known) {
-        $prompt = "Шапка фискального чека (Сербия):\n" . implode("\n", $known['head'])
-            . "\n\nНазови магазин, его адрес и категорию расхода. Остальные поля оставь "
-            . "пустыми: дату, время, итог и товары приложение знает само.";
+        $prompt = "Шапка чека:\n" . implode("\n", $known['head']);
 
         return ['content' => [['type' => 'text', 'text' => $prompt]], 'items' => $parsed, 'known' => $known];
     }
@@ -1236,6 +1222,28 @@ function extractReceipt(array $config, array $content, array $knownItems = [], a
 свою сумму: часть ленты могла не попасть в кадр.
 TXT;
 
+    /*
+     * Всё, кроме вывески магазина, уже разобрано нами из журнала чека —
+     * спрашиваем только недостающее. Полная схема с описаниями полей и общий
+     * системный текст весят сами по себе около трёх тысяч токенов на запрос:
+     * больше, чем страница, ради которой всё затевалось.
+     */
+    if ($known) {
+        $schema = [
+            'type' => 'object',
+            'properties' => [
+                'merchant'      => ['type' => 'string', 'description' => 'Вывеска магазина (Maxi, Lidl, Univerexport), а не юрлицо владельца'],
+                'address'       => ['type' => 'string', 'description' => 'Улица и номер дома'],
+                'category_hint' => ['type' => 'string', 'description' => 'Категория расхода одним словом по-русски'],
+            ],
+            'required' => ['merchant', 'address', 'category_hint'],
+            'additionalProperties' => false,
+        ];
+        $system = 'Перед тобой шапка фискального чека из Сербии. '
+            . 'В ней и юрлицо, и название точки — в merchant пиши вывеску, знакомую покупателю. '
+            . 'Чего не видно — оставляй пустым, не выдумывай.';
+    }
+
     $payload = [
         'model'      => $config['model'],
         'max_tokens' => MAX_TOKENS,
@@ -1307,8 +1315,7 @@ TXT;
                         'total' => $it['total'],
                     ], $knownItems);
                 }
-                return ['ok' => true, 'receipt' => $parsed, 'usage' => $usage,
-                    'probe' => $GLOBALS['probe'] ?? null];
+                return ['ok' => true, 'receipt' => $parsed, 'usage' => $usage];
             }
         }
     }

@@ -3,22 +3,22 @@
  * после сканирования каждое поле и каждая строка товара остаются редактируемыми.
  */
 
-import { el, render } from '../core/dom.js?v=144';
-import { state, currencyChoices } from '../core/store.js?v=144';
-import { formatAmount, parseAmount, roundCents, convert, currencyInfo } from '../core/money.js?v=144';
-import { today } from '../core/dates.js?v=144';
-import { guessCategory } from '../data/categories.js?v=144';
-import { createTransaction, updateTransaction, deleteTransaction } from '../services/transactions.js?v=144';
-import { tileStyle } from './list.js?v=144';
-import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=144';
-import { toastOk, toastError } from '../ui/toast.js?v=144';
-import { scanFromCamera, scanFromGallery, openScanUrlSheet, openScanSmsSheet } from './scan.js?v=144';
-import { MAX_RECEIPT_IMAGES } from '../services/receipts.js?v=144';
-import { openQuickPick } from './quickPick.js?v=144';
-import { openCategoryEditor } from './catForm.js?v=144';
-import { findDuplicates } from '../core/selectors.js?v=144';
-import { openDupCompare } from './dupCompare.js?v=144';
-import { t } from '../core/i18n.js?v=144';
+import { el, render } from '../core/dom.js?v=145';
+import { state, currencyChoices } from '../core/store.js?v=145';
+import { formatAmount, parseAmount, roundCents, convert, currencyInfo } from '../core/money.js?v=145';
+import { today } from '../core/dates.js?v=145';
+import { guessCategory } from '../data/categories.js?v=145';
+import { createTransaction, updateTransaction, deleteTransaction } from '../services/transactions.js?v=145';
+import { tileStyle } from './list.js?v=145';
+import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=145';
+import { toastOk, toastError } from '../ui/toast.js?v=145';
+import { scanFromCamera, scanFromGallery, openScanUrlSheet, openScanSmsSheet } from './scan.js?v=145';
+import { MAX_RECEIPT_IMAGES } from '../services/receipts.js?v=145';
+import { openQuickPick } from './quickPick.js?v=145';
+import { openCategoryEditor } from './catForm.js?v=145';
+import { findDuplicates } from '../core/selectors.js?v=145';
+import { openDupCompare } from './dupCompare.js?v=145';
+import { t } from '../core/i18n.js?v=145';
 
 /**
  * openTxForm({ tx })          — правка существующей операции
