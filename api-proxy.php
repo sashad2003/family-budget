@@ -130,7 +130,7 @@ switch ($action) {
     case 'receipt_url':
         $url = (string)($req['url'] ?? '');
         $page = fetchReceiptContent($url);
-        respond(200, extractReceipt($config, $page['content'], $page['items']));
+        respond(200, extractReceipt($config, $page['content'], $page['items'], $page['known']));
 
     case 'sms_text':
         $sms = trim((string)($req['text'] ?? ''));
@@ -854,7 +854,7 @@ function fetchReceiptContent(string $url): array
                 'data'       => base64_encode($res['body']),
             ]],
             ['type' => 'text', 'text' => 'Извлеки данные из этой квитанции.'],
-        ], 'items' => []];
+        ], 'items' => [], 'known' => []];
     }
 
     $html = substr($res['body'], 0, MAX_PAGE_BYTES);
@@ -879,6 +879,21 @@ function fetchReceiptContent(string $url): array
         ))
         : receiptItemsText($url, $html);
 
+    /*
+     * Журнал разобран целиком — значит, у нас уже есть и товары, и дата с
+     * итогом. Тогда модели достаточно шапки: пусть назовёт магазин и
+     * категорию, а всю страницу ей читать незачем. Это те же данные
+     * примерно за двадцатую часть прежнего запроса.
+     */
+    $known = $parsed ? parseFiscalHeader($html) : [];
+    if ($known) {
+        $prompt = "Шапка фискального чека (Сербия):\n" . implode("\n", $known['head'])
+            . "\n\nНазови магазин, его адрес и категорию расхода. Остальные поля оставь "
+            . "пустыми: дату, время, итог и товары приложение знает само.";
+
+        return ['content' => [['type' => 'text', 'text' => $prompt]], 'items' => $parsed, 'known' => $known];
+    }
+
     $html = preg_replace('#<(script|style|noscript)\b.*?</\1>#is', ' ', $html) ?? $html;
     $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $text = trim((string)preg_replace('/[ \t]*\R+[ \t]*/u', "\n", (string)preg_replace('/[ \t]+/u', ' ', $text)));
@@ -894,7 +909,7 @@ function fetchReceiptContent(string $url): array
             . "Бери товары отсюда и перенеси их все, ничего не пропуская:\n" . $items;
     }
 
-    return ['content' => [['type' => 'text', 'text' => $prompt]], 'items' => $parsed];
+    return ['content' => [['type' => 'text', 'text' => $prompt]], 'items' => $parsed, 'known' => []];
 }
 
 /**
@@ -910,15 +925,90 @@ function fetchReceiptContent(string $url): array
  * Тот же разбор на JavaScript лежит в tools/fiscal-journal.mjs — им сверяют
  * старые записи; здесь он работает в бою.
  */
-function parseFiscalJournal(string $html): array
+function journalLines(string $html): ?array
 {
     if (!preg_match('#<pre[^>]*>([\s\S]*?)</pre>#i', $html, $block)) {
-        return [];
+        return null;
     }
 
     $text = html_entity_decode($block[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $raw = array_map(static fn (string $line): string => rtrim($line), explode("\n", $text));
-    $lines = array_map('trim', $raw);
+
+    return ['raw' => $raw, 'lines' => array_map('trim', $raw)];
+}
+
+/**
+ * Шапка и подвал того же журнала: где, когда и на сколько.
+ *
+ * Дату, время и итог берём отсюда, а не у модели: напечатаны они
+ * однозначно — «ПФР време: 04.10.2026. 19:29:42», — и переставить день с
+ * месяцем тут не выйдет. Именно на этом модель и ошибалась.
+ *
+ * Название магазина кодом не выводим. У одних сетей в строке точки стоит
+ * вывеска («1293282-236 Maxi»), у других служебное «Prodavnica br. 0174», а
+ * строкой выше юрлицо вроде DELHAIZE SERBIA DOO — какое из двух знакомо
+ * покупателю, решает модель. Ей эти шесть строк и уходят вместо всей
+ * страницы: запрос дешевеет примерно в двадцать раз.
+ *
+ * Тот же разбор на JavaScript — в tools/fiscal-journal.mjs, им проверено
+ * двенадцать чеков разных сетей.
+ */
+function parseFiscalHeader(string $html): array
+{
+    $got = journalLines($html);
+    if (!$got) {
+        return [];
+    }
+    $lines = $got['lines'];
+
+    // Шапка кончается там, где начинаются служебные строки кассы.
+    // Без \b: кириллица в регулярках не считается словесным знаком, и
+    // граница после «Касир» не находится.
+    $stop = 0;
+    foreach ($lines as $i => $line) {
+        if (preg_match('/^(Касир|ИД купца|ЕСИР број)\s*:/ui', $line)) {
+            $stop = $i;
+            break;
+        }
+    }
+    $head = $stop > 0 ? array_values(array_filter(array_slice($lines, 0, $stop))) : [];
+
+    $when = [];
+    $total = 0.0;
+    foreach ($lines as $line) {
+        if (!$when && preg_match('/^ПФР време/ui', $line)) {
+            preg_match('/(\d{1,2})\.(\d{1,2})\.(\d{4})\.?\s+(\d{1,2}):(\d{2})/u', $line, $when);
+        }
+        // «Укупан износ пореза» — другая строка, двоеточие сразу после слова.
+        if (!$total && preg_match('/^Укупан износ\s*:/ui', $line)
+            && preg_match('/([\d.]+,\d{2})\s*$/u', $line, $sum)) {
+            $total = serbianNumber($sum[1]);
+        }
+    }
+    if (!$when || !$total) {
+        return [];
+    }
+
+    $pad = static fn (string $v): string => str_pad($v, 2, '0', STR_PAD_LEFT);
+
+    return [
+        'head'     => $head,
+        'date'     => $when[3] . '-' . $pad($when[2]) . '-' . $pad($when[1]),
+        'date_raw' => $pad($when[1]) . '.' . $pad($when[2]) . '.' . $when[3],
+        'time'     => $pad($when[4]) . ':' . $when[5],
+        'total'    => $total,
+        'currency' => 'RSD',
+    ];
+}
+
+function parseFiscalJournal(string $html): array
+{
+    $got = journalLines($html);
+    if (!$got) {
+        return [];
+    }
+    $raw = $got['raw'];
+    $lines = $got['lines'];
 
     $start = -1;
     foreach ($lines as $i => $line) {
@@ -1070,7 +1160,7 @@ function receiptItemsText(string $url, string $html): string
  * прочтения: модель эти же строки иногда возвращала пустым списком. Если
  * они есть, ответ модели по товарам заменяется ими целиком.
  */
-function extractReceipt(array $config, array $content, array $knownItems = []): array
+function extractReceipt(array $config, array $content, array $knownItems = [], array $known = []): array
 {
     // Денег нет — не тратим ни времени человека, ни запроса: Anthropic
     // ответит отказом, только на десяток секунд позже.
@@ -1185,6 +1275,13 @@ TXT;
         if (($block['type'] ?? '') === 'text') {
             $parsed = json_decode((string)$block['text'], true);
             if (is_array($parsed)) {
+                // Дата, время и итог из журнала точнее любого прочтения:
+                // там они напечатаны машиной и всегда в одном формате.
+                foreach ($known as $field => $value) {
+                    if ($field !== 'head') {
+                        $parsed[$field] = $value;
+                    }
+                }
                 if ($knownItems) {
                     $parsed['items'] = array_map(static fn (array $it): array => [
                         'name'  => $it['name'],

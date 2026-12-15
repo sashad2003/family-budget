@@ -11,9 +11,9 @@
  * распознаёт QR сама, и ссылку остаётся вставить из буфера.
  */
 
-import { el } from '../core/dom.js?v=142';
-import { openSheet, closeSheet } from '../ui/sheet.js?v=142';
-import { t } from '../core/i18n.js?v=142';
+import { el } from '../core/dom.js?v=143';
+import { openSheet, closeSheet } from '../ui/sheet.js?v=143';
+import { t } from '../core/i18n.js?v=143';
 
 /** Умеет ли браузер читать QR сам. Проверяется до показа кнопки. */
 export async function qrSupported() {

@@ -1,21 +1,21 @@
 /** Настройки: профиль, участники, валюта, курсы, категории. */
 
-import { el, render } from '../core/dom.js?v=142';
-import { state, set } from '../core/store.js?v=142';
-import { CURRENCY_CODES, CURRENCIES } from '../config.js?v=142';
-import { formatAmount, convert } from '../core/money.js?v=142';
-import { logout } from '../services/auth.js?v=142';
+import { el, render } from '../core/dom.js?v=143';
+import { state, set } from '../core/store.js?v=143';
+import { CURRENCY_CODES, CURRENCIES } from '../config.js?v=143';
+import { formatAmount, convert } from '../core/money.js?v=143';
+import { logout } from '../services/auth.js?v=143';
 import {
   inviteLink, resetInviteLink, removeMember, leaveFamily, isOwner, setMarketing, wantsMail,
-} from '../services/account.js?v=142';
-import { refreshRates } from '../services/rates.js?v=142';
-import { reorderCategories } from '../services/transactions.js?v=142';
-import { openCategoryEditor } from './catForm.js?v=142';
-import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=142';
-import { section } from '../ui/section.js?v=142';
-import { t, intlLocale } from '../core/i18n.js?v=142';
-import { THEMES, getTheme, setTheme } from '../core/theme.js?v=142';
-import { toastOk, toastError } from '../ui/toast.js?v=142';
+} from '../services/account.js?v=143';
+import { refreshRates } from '../services/rates.js?v=143';
+import { reorderCategories } from '../services/transactions.js?v=143';
+import { openCategoryEditor } from './catForm.js?v=143';
+import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js?v=143';
+import { section } from '../ui/section.js?v=143';
+import { t, intlLocale } from '../core/i18n.js?v=143';
+import { THEMES, getTheme, setTheme } from '../core/theme.js?v=143';
+import { toastOk, toastError } from '../ui/toast.js?v=143';
 
 
 

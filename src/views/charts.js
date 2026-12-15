@@ -8,15 +8,15 @@
  * таблице под ними были на месте.
  */
 
-import { el, render } from '../core/dom.js?v=142';
-import { state, set } from '../core/store.js?v=142';
-import { formatAmount } from '../core/money.js?v=142';
-import { monthLabel, shiftMonth } from '../core/dates.js?v=142';
-import { PERIODS, resolvePeriod, monthsBetween } from '../core/period.js?v=142';
-import { rangeTransactions, byCategory, totals, seriesForMonths } from '../core/selectors.js?v=142';
-import { t, getLocale } from '../core/i18n.js?v=142';
-import { themeColor } from '../core/theme.js?v=142';
-import { donut, lines, barsH } from '../ui/plot.js?v=142';
+import { el, render } from '../core/dom.js?v=143';
+import { state, set } from '../core/store.js?v=143';
+import { formatAmount } from '../core/money.js?v=143';
+import { monthLabel, shiftMonth } from '../core/dates.js?v=143';
+import { PERIODS, resolvePeriod, monthsBetween } from '../core/period.js?v=143';
+import { rangeTransactions, byCategory, totals, seriesForMonths } from '../core/selectors.js?v=143';
+import { t, getLocale } from '../core/i18n.js?v=143';
+import { themeColor } from '../core/theme.js?v=143';
+import { donut, lines, barsH } from '../ui/plot.js?v=143';
 
 /**
  * Раньше здесь уничтожались холсты Chart.js, иначе она держала их и текла

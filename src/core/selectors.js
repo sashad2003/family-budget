@@ -1,8 +1,8 @@
 /** Выборки и агрегаты над транзакциями. Чистые функции — их удобно переиспользовать. */
 
-import { txAmountIn, round } from './money.js?v=142';
-import { monthOf, shiftMonth } from './dates.js?v=142';
-import { t } from './i18n.js?v=142';
+import { txAmountIn, round } from './money.js?v=143';
+import { monthOf, shiftMonth } from './dates.js?v=143';
+import { t } from './i18n.js?v=143';
 
 /** Операции выбранного месяца с учётом фильтров экрана «Операции». */
 export function monthTransactions(state, filters = {}) {
